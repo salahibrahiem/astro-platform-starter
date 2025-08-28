@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الملابس - سلة المشتريات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2><i class="fas fa-tshirt"></i> متجر الملابس</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link active">
+                            <i class="fas fa-shopping-cart"></i>
+                            السلة <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>سلة المشتريات</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <span>السلة</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <div class="cart-items">
+                    <div class="cart-header">
+                        <h2>العناصر في السلة</h2>
+                        <button class="clear-cart-btn" id="clear-cart">
+                            <i class="fas fa-trash"></i>
+                            مسح جميع العناصر
+                        </button>
+                    </div>
+
+                    <div class="cart-items-list" id="cart-items-list">
+                        <!-- Empty cart message -->
+                        <div class="empty-cart" id="empty-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>سلة المشتريات فارغة</h3>
+                            <p>ابدأ التسوق الآن واكتشف منتجاتنا المميزة</p>
+                            <a href="products.html" class="btn btn-primary">تسوق الآن</a>
+                        </div>
+
+                        <!-- Cart items will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>ملخص الطلب</h3>
+                        
+                        <div class="summary-row">
+                            <span>المجموع الفرعي:</span>
+                            <span id="subtotal">0 ريال</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>الشحن:</span>
+                            <span id="shipping-cost">مجاني</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>الضريبة (15%):</span>
+                            <span id="tax-amount">0 ريال</span>
+                        </div>
+                        
+                        <div class="summary-divider"></div>
+                        
+                        <div class="summary-row total">
+                            <span>المجموع الكلي:</span>
+                            <span id="total-amount">0 ريال</span>
+                        </div>
+
+                        <!-- Coupon Section -->
+                        <div class="coupon-section">
+                            <h4>كود الخصم</h4>
+                            <div class="coupon-input">
+                                <input type="text" id="coupon-code" placeholder="أدخل كود الخصم">
+                                <button id="apply-coupon" class="btn btn-outline">تطبيق</button>
+                            </div>
+                            <div class="coupon-message" id="coupon-message"></div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button class="checkout-btn" id="checkout-btn" disabled>
+                            <i class="fas fa-credit-card"></i>
+                            إتمام الشراء
+                        </button>
+
+                        <!-- Continue Shopping -->
+                        <a href="products.html" class="continue-shopping">
+                            <i class="fas fa-arrow-right"></i>
+                            متابعة التسوق
+                        </a>
+                    </div>
+
+                    <!-- Shipping Info -->
+                    <div class="shipping-info">
+                        <h4><i class="fas fa-truck"></i> معلومات الشحن</h4>
+                        <ul>
+                            <li>شحن مجاني للطلبات أكثر من 200 ريال</li>
+                            <li>التوصيل خلال 2-5 أيام عمل</li>
+                            <li>إمكانية الإرجاع خلال 30 يوم</li>
+                        </ul>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods">
+                        <h4>طرق الدفع المقبولة</h4>
+                        <div class="payment-icons">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="recommended-products">
+        <div class="container">
+            <h2 class="section-title">منتجات قد تعجبك</h2>
+            <div class="products-grid" id="recommended-products-grid">
+                <!-- Recommended products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إتمام عملية الشراء</h3>
+                <button class="close-modal" id="close-checkout-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="checkout-form">
+                    <!-- Customer Information -->
+                    <div class="form-section">
+                        <h4>معلومات العميل</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">الاسم الأول *</label>
+                                <input type="text" id="first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">اسم العائلة *</label>
+                                <input type="text" id="last-name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="form-section">
+                        <h4>عنوان التوصيل</h4>
+                        <div class="form-group">
+                            <label for="address">العنوان *</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">المدينة *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postal-code">الرمز البريدي</label>
+                                <input type="text" id="postal-code">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="form-section">
+                        <h4>طريقة الدفع</h4>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card" checked>
+                                <span class="payment-label">
+                                    <i class="fas fa-credit-card"></i>
+                                    بطاقة ائتمان
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cash">
+                                <span class="payment-label">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    الدفع عند التوصيل
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="form-section">
+                        <h4>ملخص الطلب</h4>
+                        <div class="order-summary">
+                            <div class="summary-row">
+                                <span>المجموع الفرعي:</span>
+                                <span id="modal-subtotal">0 ريال</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الشحن:</span>
+                                <span id="modal-shipping">مجاني</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الضريبة:</span>
+                                <span id="modal-tax">0 ريال</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>المجموع الكلي:</span>
+                                <span id="modal-total">0 ريال</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-checkout">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">تأكيد الطلب</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>متجر الملابس</h4>
+                    <p>متجرك الأول للملابس العصرية والأنيقة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="cart.html">السلة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>خدمة العملاء</h4>
+                    <ul>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشحن والتوصيل</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-phone"></i> +966 12 345 6789</p>
+                    <p><i class="fas fa-envelope"></i> info@clothingstore.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 متجر الملابس. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+</body>
+</html>

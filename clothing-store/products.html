@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الملابس - المنتجات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2><i class="fas fa-tshirt"></i> متجر الملابس</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link active">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            السلة <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>جميع المنتجات</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <span>المنتجات</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>البحث</h3>
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="ابحث عن منتج...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>الفئات</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" value="all" checked>
+                                <span>جميع المنتجات</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="men">
+                                <span>ملابس رجالية</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="women">
+                                <span>ملابس نسائية</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="kids">
+                                <span>ملابس أطفال</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="accessories">
+                                <span>إكسسوارات</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>نطاق السعر</h3>
+                        <div class="price-range">
+                            <input type="range" id="price-range" min="0" max="1000" step="10" value="1000">
+                            <div class="price-display">
+                                <span>0 ريال</span>
+                                <span id="max-price">1000 ريال</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>الأحجام</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" value="xs">
+                                <span>XS</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="s">
+                                <span>S</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="m">
+                                <span>M</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="l">
+                                <span>L</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="xl">
+                                <span>XL</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="xxl">
+                                <span>XXL</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>الألوان</h3>
+                        <div class="color-options">
+                            <label class="color-option">
+                                <input type="checkbox" value="black">
+                                <span class="color-circle" style="background-color: #000000;"></span>
+                                <span>أسود</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="checkbox" value="white">
+                                <span class="color-circle" style="background-color: #ffffff; border: 1px solid #ddd;"></span>
+                                <span>أبيض</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="checkbox" value="blue">
+                                <span class="color-circle" style="background-color: #007bff;"></span>
+                                <span>أزرق</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="checkbox" value="red">
+                                <span class="color-circle" style="background-color: #dc3545;"></span>
+                                <span>أحمر</span>
+                            </label>
+                            <label class="color-option">
+                                <input type="checkbox" value="green">
+                                <span class="color-circle" style="background-color: #28a745;"></span>
+                                <span>أخضر</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline clear-filters">مسح الفلاتر</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <main class="products-main">
+                    <div class="products-header">
+                        <div class="products-count">
+                            <span id="products-count">0</span> منتج
+                        </div>
+                        <div class="sort-options">
+                            <label for="sort-select">ترتيب حسب:</label>
+                            <select id="sort-select">
+                                <option value="default">الافتراضي</option>
+                                <option value="price-low">السعر: من الأقل إلى الأعلى</option>
+                                <option value="price-high">السعر: من الأعلى إلى الأقل</option>
+                                <option value="name">الاسم</option>
+                                <option value="newest">الأحدث</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="products-grid">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be added dynamically -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>متجر الملابس</h4>
+                    <p>متجرك الأول للملابس العصرية والأنيقة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="cart.html">السلة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>خدمة العملاء</h4>
+                    <ul>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشحن والتوصيل</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-phone"></i> +966 12 345 6789</p>
+                    <p><i class="fas fa-envelope"></i> info@clothingstore.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 متجر الملابس. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الملابس - تفاصيل المنتج</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2><i class="fas fa-tshirt"></i> متجر الملابس</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            السلة <span id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <a href="products.html">المنتجات</a>
+                <span>/</span>
+                <span id="product-breadcrumb">تفاصيل المنتج</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Details Section -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="images/product-placeholder.jpg" alt="صورة المنتج">
+                        <div class="image-zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail active">
+                            <img src="images/product-placeholder.jpg" alt="صورة 1">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="images/product-placeholder.jpg" alt="صورة 2">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="images/product-placeholder.jpg" alt="صورة 3">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="images/product-placeholder.jpg" alt="صورة 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-header">
+                        <h1 id="product-title">اسم المنتج</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(24 تقييم)</span>
+                        </div>
+                    </div>
+
+                    <div class="product-price">
+                        <span class="current-price" id="product-price">299 ريال</span>
+                        <span class="original-price" id="original-price">399 ريال</span>
+                        <span class="discount-badge">25% خصم</span>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>وصف المنتج</h3>
+                        <p id="product-description">
+                            وصف مفصل للمنتج سيتم تحميله ديناميكياً من خلال JavaScript
+                        </p>
+                    </div>
+
+                    <div class="product-options">
+                        <!-- Size Selection -->
+                        <div class="option-group">
+                            <h4>الحجم</h4>
+                            <div class="size-options">
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="xs">
+                                    <span>XS</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="s">
+                                    <span>S</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="m" checked>
+                                    <span>M</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="l">
+                                    <span>L</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="xl">
+                                    <span>XL</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="xxl">
+                                    <span>XXL</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Color Selection -->
+                        <div class="option-group">
+                            <h4>اللون</h4>
+                            <div class="color-options">
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="black" checked>
+                                    <span class="color-circle" style="background-color: #000000;"></span>
+                                    <span class="color-name">أسود</span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="white">
+                                    <span class="color-circle" style="background-color: #ffffff; border: 1px solid #ddd;"></span>
+                                    <span class="color-name">أبيض</span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="blue">
+                                    <span class="color-circle" style="background-color: #007bff;"></span>
+                                    <span class="color-name">أزرق</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="option-group">
+                            <h4>الكمية</h4>
+                            <div class="quantity-selector">
+                                <button type="button" class="quantity-btn minus">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button type="button" class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary add-to-cart" id="add-to-cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            إضافة إلى السلة
+                        </button>
+                        <button class="btn btn-outline wishlist-btn">
+                            <i class="far fa-heart"></i>
+                            المفضلة
+                        </button>
+                        <button class="btn btn-outline share-btn">
+                            <i class="fas fa-share-alt"></i>
+                            مشاركة
+                        </button>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>شحن مجاني للطلبات أكثر من 200 ريال</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-undo"></i>
+                            <span>إمكانية الإرجاع خلال 30 يوم</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>ضمان الجودة والأصالة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="description">الوصف التفصيلي</button>
+                <button class="tab-btn" data-tab="specifications">المواصفات</button>
+                <button class="tab-btn" data-tab="reviews">التقييمات</button>
+                <button class="tab-btn" data-tab="shipping">الشحن والإرجاع</button>
+            </div>
+
+            <div class="tabs-content">
+                <div class="tab-content active" id="description-tab">
+                    <h3>وصف تفصيلي للمنتج</h3>
+                    <p>هذا المنتج مصنوع من أجود أنواع الأقمشة، يتميز بالراحة والأناقة. مناسب للاستخدام اليومي وللمناسبات الخاصة.</p>
+                    <ul>
+                        <li>مصنوع من قطن عالي الجودة</li>
+                        <li>مقاوم للتجعد</li>
+                        <li>سهل العناية والغسيل</li>
+                        <li>متوفر بألوان وأحجام متعددة</li>
+                    </ul>
+                </div>
+
+                <div class="tab-content" id="specifications-tab">
+                    <h3>مواصفات المنتج</h3>
+                    <table class="specifications-table">
+                        <tr>
+                            <td>المادة</td>
+                            <td>100% قطن</td>
+                        </tr>
+                        <tr>
+                            <td>بلد المنشأ</td>
+                            <td>تركيا</td>
+                        </tr>
+                        <tr>
+                            <td>طريقة الغسيل</td>
+                            <td>غسيل آلي بماء بارد</td>
+                        </tr>
+                        <tr>
+                            <td>الموسم</td>
+                            <td>جميع الفصول</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="tab-content" id="reviews-tab">
+                    <h3>تقييمات العملاء</h3>
+                    <div class="reviews-summary">
+                        <div class="rating-overview">
+                            <div class="average-rating">4.2</div>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="total-reviews">24 تقييم</div>
+                        </div>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer-name">أحمد محمد</div>
+                                <div class="review-date">15 ديسمبر 2024</div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">منتج ممتاز وجودة عالية، أنصح بشرائه.</p>
+                        </div>
+                        
+                        <div class="review">
+                            <div class="review-header">
+                                <div class="reviewer-name">فاطمة علي</div>
+                                <div class="review-date">10 ديسمبر 2024</div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">المقاس مناسب والخامة جيدة، لكن التوصيل كان متأخر قليلاً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="shipping-tab">
+                    <h3>معلومات الشحن والإرجاع</h3>
+                    <div class="shipping-info">
+                        <h4>الشحن</h4>
+                        <ul>
+                            <li>شحن مجاني للطلبات أكثر من 200 ريال</li>
+                            <li>التوصيل خلال 2-5 أيام عمل</li>
+                            <li>خدمة التوصيل متاحة في جميع مدن المملكة</li>
+                        </ul>
+                        
+                        <h4>الإرجاع والاستبدال</h4>
+                        <ul>
+                            <li>إمكانية الإرجاع خلال 30 يوم من تاريخ الشراء</li>
+                            <li>المنتج يجب أن يكون في حالته الأصلية</li>
+                            <li>إرجاع مجاني في حالة عيب في المنتج</li>
+                            <li>الاستبدال متاح حسب توفر المقاسات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">منتجات ذات صلة</h2>
+            <div class="products-grid" id="related-products-grid">
+                <!-- Related products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>متجر الملابس</h4>
+                    <p>متجرك الأول للملابس العصرية والأنيقة</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="cart.html">السلة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>خدمة العملاء</h4>
+                    <ul>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشحن والتوصيل</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-phone"></i> +966 12 345 6789</p>
+                    <p><i class="fas fa-envelope"></i> info@clothingstore.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 متجر الملابس. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/product.js"></script>
+</body>
+</html>
